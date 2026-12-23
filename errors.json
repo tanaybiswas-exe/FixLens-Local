@@ -1,0 +1,128 @@
+[
+  {
+    "id": "py-module-not-found",
+    "tech": "Python",
+    "pattern": "ModuleNotFoundError:\\s*No module named\\s*'([^']+)'",
+    "title": "ModuleNotFoundError: '$1'",
+    "en": "Python cannot find the package or module '$1' that you are trying to import.",
+    "bn": "Python je '$1' package ba module import korcho, sheta khuje pacche na. Hoyto package-ta install kora nei, ba bhul virtual environment active ache.",
+    "fix": "pip install $1\n# Check if your virtual environment (venv) is activated first."
+  },
+  {
+    "id": "py-uvicorn-not-found",
+    "tech": "Python / PowerShell",
+    "pattern": "uvicorn.*not recognized|The term 'uvicorn' is not recognized",
+    "title": "uvicorn command not recognized",
+    "en": "Your terminal cannot find the 'uvicorn' executable directly in the system PATH.",
+    "bn": "PowerShell ba Terminal 'uvicorn' command-ta direct chinte parche na. Eta system PATH-e add kora nei, tai Python module hishebe run korte hobe.",
+    "fix": "python -m uvicorn main:app --reload"
+  },
+  {
+    "id": "py-indentation",
+    "tech": "Python",
+    "pattern": "IndentationError|unexpected indent|expected an indented block",
+    "title": "IndentationError",
+    "en": "Your code has inconsistent spaces or tabs.",
+    "bn": "Python-e space ba tab-er alignment thik nei. Ek jaygay 4 space ar onno jaygay tab/2 space dile ei error hoy.",
+    "fix": "Use 4 spaces consistently for every block (if, for, def, class).\nIn VS Code: Ctrl+Shift+P -> 'Convert Indentation to Spaces'."
+  },
+  {
+    "id": "py-syntax-error",
+    "tech": "Python",
+    "pattern": "SyntaxError:\\s*invalid syntax",
+    "title": "SyntaxError: invalid syntax",
+    "en": "Python found a typo or missing symbol (like ':', ')', or quote) in your code.",
+    "bn": "Code-e kono colon (:), bracket () ba quote ('') miss geche, othoba spelling bhul ache.",
+    "fix": "Check the error line AND the line right above it for missing ':', ')', ']', or quotes."
+  },
+  {
+    "id": "py-key-error",
+    "tech": "Python",
+    "pattern": "KeyError:\\s*'?([^'\\s]+)'?",
+    "title": "KeyError: '$1'",
+    "en": "You are trying to access a dictionary key ('$1') that does not exist.",
+    "bn": "Dictionary-te '$1' key-ta khujcho, kintu eta asole dictionary-r bhitore nei.",
+    "fix": "# Use .get() safely instead of dict['$1']\nvalue = my_dict.get('$1', 'default_value')"
+  },
+  {
+    "id": "py-env-db-missing",
+    "tech": "Python / FastAPI",
+    "pattern": "DATABASE_URL.*not set|missing.*DATABASE_URL|KeyError:\\s*'DATABASE_URL'",
+    "title": "Missing DATABASE_URL in .env",
+    "en": "Your app cannot find the DATABASE_URL environment variable.",
+    "bn": "Tomar project-er .env file-e DATABASE_URL nei, othoba python-dotenv load kora hoyni.",
+    "fix": "# Create a .env file in project root:\nDATABASE_URL=your_connection_string_here\n\n# And in Python:\nfrom dotenv import load_dotenv\nload_dotenv()"
+  },
+  {
+    "id": "c-permission-denied-exe",
+    "tech": "C / GCC",
+    "pattern": "cannot open output file .*\\.exe: Permission denied|ld returned 1 exit status",
+    "title": "GCC Permission Denied (.exe is running)",
+    "en": "Your previous compiled .exe file is still running in the background or locked by antivirus.",
+    "bn": "Tomar ager run kora .exe program-ta ekhono background-e cholche (ba antivirus lock kore rekheche), tai compiler notun kore file-ta overwrite korte parche na.",
+    "fix": "1. Close the running terminal/output window (or press Ctrl+C).\n2. Open Task Manager and end the stuck .exe process.\n3. Recompile: gcc file.c -o file.exe"
+  },
+  {
+    "id": "c-missing-semicolon",
+    "tech": "C / C++",
+    "pattern": "expected ';' before",
+    "title": "Missing Semicolon (;)",
+    "en": "A statement is missing a semicolon at the end.",
+    "bn": "Er ager line-er sheshe semicolon (;) dite bhule gecho.",
+    "fix": "Add ';' at the end of the line RIGHT ABOVE the reported error line."
+  },
+  {
+    "id": "js-cannot-read-undefined",
+    "tech": "JavaScript",
+    "pattern": "TypeError:\\s*Cannot read properties of (undefined|null)",
+    "title": "Cannot read properties of $1",
+    "en": "You are trying to access a property on a variable that is currently $1.",
+    "bn": "Tumi emon ekta variable-er bhitore kichu khujcho jar value ekhono '$1' (jemon API theke data ashar agei access kora).",
+    "fix": "// Use optional chaining (?.)\nconst name = user?.profile?.name;"
+  },
+  {
+    "id": "js-reference-error",
+    "tech": "JavaScript",
+    "pattern": "ReferenceError:\\s*(\\w+)\\s*is not defined",
+    "title": "ReferenceError: '$1' is not defined",
+    "en": "You are using '$1' which has not been declared or is out of scope.",
+    "bn": "Tumi '$1' variable ba function name use korcho, kintu sheta age declare kora hoyni ba spelling bhul hoyeche.",
+    "fix": "// Declare it before using:\nlet $1 = value;\n// Double-check spelling and curly braces {} scope."
+  },
+  {
+    "id": "js-cors-error",
+    "tech": "JavaScript / Web",
+    "pattern": "blocked by CORS policy|Access-Control-Allow-Origin",
+    "title": "CORS Policy Error",
+    "en": "The backend server is blocking requests coming from your frontend's origin/port.",
+    "bn": "Security policy-r karone backend server tomar frontend website-ke data access korte dicche na (port ba domain alada howay).",
+    "fix": "# FastAPI example:\nfrom fastapi.middleware.cors import CORSMiddleware\napp.add_middleware(CORSMiddleware, allow_origins=['*'], allow_methods=['*'], allow_headers=['*'])"
+  },
+  {
+    "id": "js-json-parse",
+    "tech": "JavaScript",
+    "pattern": "SyntaxError: Unexpected token .* in JSON|JSON\\.parse",
+    "title": "Invalid JSON Parse Error",
+    "en": "You tried to parse text (often an HTML error page or empty string) as JSON.",
+    "bn": "API theke asha data valid JSON na (hoyto server 404/500 HTML page return koreche).",
+    "fix": "if (!res.ok) throw new Error(await res.text());\nconst data = await res.json();"
+  },
+  {
+    "id": "git-push-rejected",
+    "tech": "Git",
+    "pattern": "Updates were rejected because the remote contains work|failed to push some refs",
+    "title": "Git Push Rejected",
+    "en": "GitHub has newer commits that you don't have locally yet.",
+    "bn": "Remote repo (GitHub)-e notun commit ache ja tomar local PC-te nei. Tai age pull kore merge korte hobe, tarpor push korbe.",
+    "fix": "git pull origin main --rebase\ngit push origin main"
+  },
+  {
+    "id": "git-merge-conflict",
+    "tech": "Git",
+    "pattern": "CONFLICT \\(content\\)|Merge conflict in",
+    "title": "Git Merge Conflict",
+    "en": "Two branches changed the same lines in the same file.",
+    "bn": "Duita branch ek-i file-er ek-i line change koreche, tai Git bujhte parche na kon-ta rakhbe.",
+    "fix": "Open the file, pick 'Accept Current' or 'Accept Incoming', save, then:\ngit add .\ngit commit -m \"Resolve merge conflict\""
+  }
+]
