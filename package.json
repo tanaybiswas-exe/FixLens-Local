@@ -1,0 +1,58 @@
+{
+  "name": "fixlens-local",
+  "displayName": "FixLens Local",
+  "description": "100% Offline, Bilingual (English + Bangla) Error Explainer with Dynamic Fixes, Custom Rules, History, Cheat Sheet, Diagnostics & Optional Ollama AI.",
+  "version": "1.0.0",
+  "publisher": "tanaybiswas",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": ["Other", "Programming Languages"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "fixlens-local.explainError",
+        "title": "FixLens Local: Explain Error"
+      },
+      {
+        "command": "fixlens-local.browseErrors",
+        "title": "FixLens Local: Browse All Errors (Cheat Sheet)"
+      },
+      {
+        "command": "fixlens-local.viewHistory",
+        "title": "FixLens Local: View Fix History"
+      },
+      {
+        "command": "fixlens-local.importPack",
+        "title": "FixLens Local: Import Community Rule Pack"
+      },
+      {
+        "command": "fixlens-local.exportPack",
+        "title": "FixLens Local: Export My Custom Rules"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "fixlens-local.explainError",
+          "group": "navigation"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "fixlens-local.explainError",
+        "key": "ctrl+alt+e",
+        "mac": "cmd+alt+e"
+      },
+      {
+        "command": "fixlens-local.browseErrors",
+        "key": "ctrl+alt+b",
+        "mac": "cmd+alt+b"
+      }
+    ]
+  }
+}
